@@ -11,6 +11,17 @@
   --chrome-max: 1720px;
 }
 
+/*
+ * Same page scale on every page. style.css has this rule, but the product page does not load
+ * style.css, so it showed everything bigger than the rest of the site.
+ */
+@media (min-width: 768px) and (max-width: 1919px) {
+  body {
+    width: 1920px;
+    zoom: calc(100vw / 1920px);
+  }
+}
+
 /* ---------- Announcement bar ---------- */
 div.site-shipping.shipping {
   width: 100%;
