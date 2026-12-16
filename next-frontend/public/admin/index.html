@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin | Diran Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-panel">
+      <a href="/" class="admin-brand"><img src="/assets/diran-logo-full.png" alt="Diran Naturals"></a>
+      <p class="eyebrow">STORE MANAGEMENT</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Manage products, stock and customer orders.</p>
+      <form id="login-form">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" data-error hidden></p>
+        <button type="submit">SIGN IN</button>
+      </form>
+    </section>
+  </main>
+  <script src="/admin/api.js" defer></script>
+  <script src="/admin/login.js" defer></script>
+</body>
+</html>

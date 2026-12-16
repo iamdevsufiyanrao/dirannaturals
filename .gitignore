@@ -1,0 +1,40 @@
+# Dependencies & builds
+node_modules/
+vendor/
+.next/
+dist/
+out/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data (contains customer/order data)
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Deploy artifacts & backups
+*.zip
+*.tar.gz
+deploy/runner.local.php
+
+# Logs & temp
+*.log
+tmp/
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Laravel runtime
+laravel-api/storage/logs/*
+laravel-api/storage/framework/cache/*
+laravel-api/storage/framework/sessions/*
+laravel-api/storage/framework/views/*
+laravel-api/database/*.sqlite

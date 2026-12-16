@@ -1,0 +1,14 @@
+{
+  "name": "diran-naturals-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diran Naturals storefront, order API and admin dashboard",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

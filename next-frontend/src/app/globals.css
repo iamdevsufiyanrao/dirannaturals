@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Page scripts toggle sections with the hidden attribute; layout rules such as display:grid must not override it. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+.psd-home .brand img {
+  display: block;
+  width: 315px;
+  height: auto;
+  max-height: 140px;
+  max-width: 100%;
+  object-fit: contain;
+  clip-path: none;
+  transform: none;
+}
+
+.psd-pdp .brand img {
+  display: block;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+}
+
+.hero-controls {
+  left: calc(50% + 30px);
+  bottom: 25px;
+}
+
+.products-page .catalog-tools {
+  align-items: end;
+}
+
+.products-search {
+  display: grid;
+  gap: 6px;
+  min-width: min(320px, 100%);
+  color: #154123;
+  font: 700 12px Montserrat, sans-serif;
+}
+
+.products-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #9cac9f;
+  background: #fff;
+}
+
+.products-page .product-grid {
+  margin-top: 94px;
+}
+
+.nav a.active,
+.nav a[aria-current="page"],
+.header-actions [aria-current="page"] {
+  color: #ffcc00;
+}
+
+.header-actions a {
+  width: 34px;
+  height: 34px;
+}
+
+.header-actions button {
+  position: relative;
+}
+
+.header-actions [data-cart-count] {
+  position: absolute;
+  top: -8px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #ffcc00;
+  color: #154123;
+  font: 800 10px "Montserrat", sans-serif;
+}
+
+.header-actions [aria-current="page"] {
+  border-bottom: 2px solid #ffcc00;
+}
+
+.category-page .page-hero,
+.products-page .page-hero {
+  margin-bottom: 42px;
+}
+
+@media (max-width: 1024px) {
+  .psd-home .brand img {
+    width: 150px;
+    max-height: 88px;
+  }
+
+  .psd-pdp .brand img {
+    width: 210px;
+    max-height: 110px;
+  }
+
+  .hero-controls {
+    left: 30px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .psd-home .brand img {
+    width: 116px;
+    max-height: 70px;
+  }
+
+  .psd-pdp .brand img {
+    width: 140px;
+    max-height: 74px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 54px);
+    letter-spacing: 0;
+  }
+
+  .hero h1 span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+}

@@ -1,0 +1,13 @@
+.product-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;top:80px;z-index:1;background:#fff;border-bottom:1px solid var(--line)}
+.product-tabs button{border:0;border-bottom:3px solid transparent;background:#fff;padding:15px 8px;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer}
+.product-tabs button.active{color:var(--green);border-bottom-color:var(--yellow);background:#f8faf8}
+[data-product-form] .form-section[data-product-section]{display:none;min-height:360px;border-bottom:0}
+[data-product-form] .form-section[data-product-section].active{display:block}
+.wide-dialog [data-product-form] .dialog-actions{position:sticky;bottom:0;z-index:2;margin:0 -24px -24px;padding:14px 24px;background:#fff;border-top:1px solid var(--line)}
+.image-preview{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:92px;margin-top:12px;padding:10px;overflow:hidden;border:1px dashed #b9c5bc;background:#f8faf8;color:var(--muted);font-size:10px}
+.image-preview img{width:82px;height:82px;flex:0 0 auto;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.image-preview span{overflow-wrap:anywhere}.category-dialog{width:min(780px,calc(100% - 28px))}.category-image-preview{margin-top:4px}
+.category-cell{display:flex;align-items:center;gap:10px;min-width:180px}.category-cell img,.category-placeholder{width:46px;height:46px;flex:0 0 auto;border-radius:3px}.category-cell img{object-fit:cover}.category-placeholder{display:grid;place-items:center;background:#eef2ee;color:var(--muted);font-size:8px;text-align:center}
+.category-flags{display:flex;flex-wrap:wrap;gap:4px}.category-flags span{padding:4px 6px;border-radius:2px;background:#edf3ee;color:#31513a;font-size:8px;font-weight:800}
+@media(max-width:600px){.product-tabs{grid-template-columns:repeat(5,minmax(76px,1fr));overflow:auto;top:72px}.product-tabs button{padding:12px 6px}[data-product-form] .form-section[data-product-section]{min-height:300px}.image-preview{grid-column:auto}}
+.sync-card{margin:0 0 14px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--yellow);background:#fff}.sync-card strong{display:block;font-size:13px}.sync-card p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.settings-form small{color:var(--muted);font-size:10px;line-height:1.45}

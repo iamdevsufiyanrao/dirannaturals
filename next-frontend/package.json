@@ -1,0 +1,28 @@
+{
+  "name": "next-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync:legacy": "node scripts/sync-static.cjs",
+    "predev": "npm run sync:legacy",
+    "dev": "next dev --port 3001",
+    "prebuild": "npm run sync:legacy",
+    "build": "next build",
+    "prestart": "npm run sync:legacy",
+    "start": "next start --port 3001",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "typescript": "^5"
+  }
+}

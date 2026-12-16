@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Diran Naturals — healthy food with natural ingredients.">
+  <title>Diran Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home-footer.css">
+  <link rel="stylesheet" href="dynamic-store.css">
+  <link rel="stylesheet" href="cart-drawer.css">
+  <link rel="stylesheet" href="frontend-dynamic.css">
+  <link rel="stylesheet" href="psd-responsive.css">
+  <style>.hero-controls{left:calc(50% + 30px);bottom:25px}@media(max-width:1024px){.hero-controls{left:30px;bottom:20px}}@media(max-width:600px){.hero h1{font-size:clamp(44px,13vw,54px);letter-spacing:0}.hero h1 span{max-width:100%;overflow-wrap:anywhere}}</style>
+</head>
+<body class="psd-home">
+  <div class="shipping">FREE SHIPPING ALL OVER PAKISTAN</div>
+  <header class="site-header">
+    <div class="header-main wrap">
+      <label class="search"><input type="search" placeholder="Search for panjeeri"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></label>
+      <a class="brand" href="index.html"><img src="assets/diran-logo-full.png" alt="Diran Naturals"></a>
+      <div class="header-actions"><a href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a><button aria-label="Cart" data-open-cart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 7H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><b data-cart-count>0</b></button></div>
+    </div>
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <button class="menu-toggle" aria-expanded="false">MENU</button>
+      <div class="nav-links" data-category-nav><a href="#products" data-category="all">ALL PRODUCTS</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-loading" data-hero>
+      <div class="hero-copy">
+        <div class="rating"><span>★★★★★</span> Join 4700+ satisfied customers</div>
+        <h1><span>Healthy Food</span><span>with Natural</span><span>Ingredients</span></h1>
+        <p>Packed with the power of nature that leave you<br>strong and invigorated</p>
+        <a class="pill yellow" href="#products">SHOP OUR PRODUCTS</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Diran natural food products"></div>
+      <div class="hero-controls"><button type="button" data-slide-prev aria-label="Previous slide">‹</button><div class="hero-dots" data-slide-dots></div><button type="button" data-slide-next aria-label="Next slide">›</button></div>
+    </section>
+
+    <div class="ticker"><div class="ticker-track" data-marquee-track><span>100% ORGANIC PRODUCTS <b>+</b> MEGA DISCOUNTS FOR SUMMER <b>+</b> SHARBATS COMING SOON <b>+</b></span></div></div>
+
+    <section class="catalog section wrap" id="products">
+      <div class="section-title"><h2>Shop Bestsellers</h2><span></span></div>
+      <div class="catalog-tools"><div class="category-filters" data-category-filters></div><p class="catalog-result" data-product-result></p></div>
+      <div class="product-grid" data-products="best"></div>
+    </section>
+
+    <section class="catalog section wrap bundles">
+      <div class="section-title"><h2>Shop Bundles</h2><span></span></div>
+      <div class="product-grid" data-bundle-products></div>
+    </section>
+
+    <section class="impact">
+      <div class="impact-inner wrap"><strong>10,000<sup>+</sup></strong><p>SATISFIED<br>CUSTOMERS<br>ACROSS<br>PAKISTAN</p></div>
+    </section>
+
+    <section class="referral" id="story">
+      <div class="referral-image"><img src="assets/referral-products.jpg" alt="Diran honey, panjiri and pinni products"></div>
+      <div class="referral-copy"><h2>Refer Friends &amp; Save</h2><p>Share the love for Diran Naturals, and refer your friends. Give your friend a Rheal treat - 25% off their first 3 months. Get Rs 250 off your next order.</p><a class="pill green" href="#contact">REFER A FRIEND</a></div>
+    </section>
+
+    <section class="knowledge section wrap">
+      <div class="section-title"><h2>Knowledge Center</h2><span></span></div>
+      <div class="knowledge-grid" data-articles>
+        <div class="knowledge-intro"><p>Guides, articles<br>and Scientific<br>research about<br>Natural Food</p><div><button>‹</button><button>›</button></div></div>
+      </div>
+    </section>
+
+    <section class="social section wrap">
+      <div class="section-title"><h2>Customer Loves Diran Naturals</h2><span></span></div>
+      <p>Follow us at <strong data-instagram-handle>@DiranNaturals</strong></p>
+      <div class="reels-grid" data-reels></div>
+    </section>
+
+    <section class="reviews section wrap">
+      <div class="section-title"><h2>Over 50+ Star Reviews</h2><span></span></div>
+      <div class="review-row">
+        <button class="review-arrow" data-direction="-1">‹</button>
+        <div class="review-track"></div>
+        <button class="review-arrow" data-direction="1">›</button>
+      </div>
+    </section>
+
+    <section class="promos wrap"><div class="promo-grid" data-promos></div></section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-grid wrap">
+      <a class="footer-brand" href="index.html"><img src="assets/diran-logo-full.png" alt="Diran Naturals"></a>
+      <nav class="footer-column" aria-label="Footer categories"><h3>Categories</h3><div data-footer-categories></div><a href="articles.html">Articles</a></nav>
+      <div class="footer-column footer-contact"><h3>Get In Touch</h3><p><span class="footer-icon" aria-hidden="true">☎</span><span data-footer-phone></span></p><p><span class="footer-icon" aria-hidden="true">✉</span><span data-footer-email></span></p><p><span class="footer-icon" aria-hidden="true">●</span><span data-footer-address></span></p></div>
+      <div class="footer-socials" aria-label="Social links"><a data-footer-instagram href="#" aria-label="Instagram">◎</a><a data-footer-tiktok href="#" aria-label="TikTok">♪</a><a data-footer-facebook href="#" aria-label="Facebook">f</a></div>
+      <nav class="footer-column footer-legal" aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">DMCA</a><a href="#">Cookie</a><a href="#">Terms of Use</a></nav>
+    </div>
+    <div class="footer-copy"><span data-footer-support>support@thebroglo.com</span><br><span data-footer-copyright>Copyright © 2026 DIRAN NATURALS, All Rights Reserved</span><div class="payment-methods" aria-label="Accepted payment methods"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>COD</span></div></div>
+  </footer>
+  <script src="cart-drawer.js" defer></script>
+  <script src="api-client.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
