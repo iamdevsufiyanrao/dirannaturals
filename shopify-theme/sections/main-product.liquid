@@ -1,0 +1,126 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign lead = product.metafields.custom.short_description | default: product.description | strip_html | truncatewords: 45
+-%}
+<section class="product-hero page-shell" data-product-section data-section-id="{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="gallery">
+    {%- assign main_media = current.featured_media | default: product.featured_media -%}
+    {%- if main_media -%}
+      <img class="main-product" src="{{ main_media | image_url: width: 1200 }}" alt="{{ main_media.alt | default: product.title | escape }}" width="900" height="900" fetchpriority="high">
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'main-product' }}
+    {%- endif -%}
+
+    {%- if product.media.size > 1 -%}
+      <div class="thumb-row">
+        <button type="button" data-gallery-prev aria-label="{{ 'general.previous' | t }}">&lsaquo;</button>
+        {%- for media in product.media -%}
+          <img{% if media.id == main_media.id %} class="active"{% endif %} data-large="{{ media | image_url: width: 1200 }}" data-media-id="{{ media.id }}" src="{{ media | image_url: width: 200 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" width="100" height="100">
+        {%- endfor -%}
+        <button type="button" data-gallery-next aria-label="{{ 'general.next' | t }}">&rsaquo;</button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="product-copy">
+    {%- if section.settings.show_vendor and product.vendor != blank -%}<div class="product-rating">{{ product.vendor }}</div>{%- endif -%}
+    <h1>{{ product.title }}</h1>
+    <div class="product-price" data-product-price style="font:800 26px Montserrat,sans-serif;margin:0 0 18px">
+      {%- if current.compare_at_price > current.price -%}<s style="opacity:.55;margin-right:8px">{{ current.compare_at_price | money }}</s>{%- endif -%}
+      <span data-price-value>{{ current.price | money }}</span>
+    </div>
+
+    {%- assign product_form_id = 'product-form-' | append: section.id -%}
+    {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+      <input type="hidden" name="quantity" value="1" data-quantity-input>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign position = forloop.index -%}
+          {%- assign option_name = option.name | downcase -%}
+          {%- if option_name == 'pack' or option_name == 'bundle' -%}
+            {%- assign pack_index = position -%}
+          {%- else -%}
+            <div class="size-choice" data-option-group="{{ position }}">
+              <strong>{{ 'products.choose_option' | t: name: option.name }}</strong>
+              {%- for value in option.values -%}
+                <button type="button" data-option-value="{{ value | escape }}" data-option-position="{{ position }}"{% if option.selected_value == value %} class="selected" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ value }}</button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- if lead != blank -%}<p>{{ lead }}</p>{%- endif -%}
+
+      {%- if pack_index -%}
+        {%- assign pack_position = pack_index | minus: 1 -%}
+        {%- assign pack_option = product.options_with_values[pack_position] -%}
+        <h2>{{ 'products.choose_bundle' | t }}</h2>
+        <div class="bundles" data-option-group="{{ pack_index }}">
+          {%- assign base_price = 0 -%}
+          {%- for value in pack_option.values -%}
+            {%- assign match = nil -%}
+            {%- for variant in product.variants -%}
+              {%- assign ok = true -%}
+              {%- for opt in product.options -%}
+                {%- assign i = forloop.index0 -%}
+                {%- if forloop.index == pack_index -%}
+                  {%- if variant.options[i] != value -%}{%- assign ok = false -%}{%- endif -%}
+                {%- else -%}
+                  {%- if variant.options[i] != current.options[i] -%}{%- assign ok = false -%}{%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if ok and match == nil -%}{%- assign match = variant -%}{%- endif -%}
+            {%- endfor -%}
+            {%- assign qty = value | split: ' ' | first | plus: 0 -%}
+            {%- if forloop.first and match -%}{%- assign base_price = match.price -%}{%- endif -%}
+            {%- assign saving = 0 -%}
+            {%- if match and qty > 1 and base_price > 0 -%}
+              {%- assign full = base_price | times: qty -%}
+              {%- assign saving = full | minus: match.price | times: 100 | divided_by: full -%}
+            {%- endif -%}
+            <button class="bundle{% if pack_option.selected_value == value %} active{% endif %}" type="button" data-option-value="{{ value | escape }}" data-option-position="{{ pack_index }}" data-pack-qty="{{ qty }}"{% unless match and match.available %} disabled{% endunless %}>
+              {%- if forloop.index == 2 and forloop.length > 2 -%}<em>{{ 'products.most_popular' | t }}</em>{%- elsif forloop.last and forloop.length > 2 -%}<em>{{ 'products.best_value' | t }}</em>{%- endif -%}
+              <span>{{ value }}</span>
+              {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 240 }}" alt="{{ value | escape }}" width="120" height="120" loading="lazy">{%- endif -%}
+              <b data-bundle-price>{% if match %}{{ match.price | money }}{% endif %}</b>
+              {%- if saving > 0 -%}<i data-bundle-saving>{{ saving }}% OFF</i>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="cart-row">
+        <div class="quantity">
+          <button type="button" data-qty-minus aria-label="{{ 'cart.decrease' | t }}">-</button>
+          <span data-quantity>1</span>
+          <button type="button" data-qty-plus aria-label="{{ 'cart.increase' | t }}">+</button>
+        </div>
+        <button class="cart" type="submit" name="add" data-add-to-cart data-label="{{ 'products.add_to_cart' | t | escape }}"{% unless current.available %} disabled{% endunless %}>
+          <span data-add-label>{% if current.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
+          <span>&bull;</span> <b data-cart-total>{{ current.price | money }}</b>
+        </button>
+      </div>
+      <p class="variant-error" data-form-error role="alert"></p>
+      {{ form | payment_button }}
+    {%- endform -%}
+
+    {%- if section.settings.guarantees != blank -%}
+      <div class="guarantees">{{ section.settings.guarantees }}</div>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "text", "id": "guarantees", "label": "Guarantee line", "default": "30 Day Money-Back Guarantee | 3–5 days delivery all over Pakistan" }
+  ]
+}
+{% endschema %}

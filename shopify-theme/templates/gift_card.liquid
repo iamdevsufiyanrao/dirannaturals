@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'general.gift_card' | t }} &ndash; {{ shop.name }}</title>
+    {{ content_for_header }}
+  </head>
+  <body style="font-family:Montserrat,Arial,sans-serif;text-align:center;padding:10vh 20px;color:#154123">
+    <h1>{{ 'general.gift_card' | t }}</h1>
+    <p><strong>{{ gift_card.balance | money }}</strong></p>
+    <p>{{ gift_card.code | format_code }}</p>
+    <p><a href="{{ shop.url }}">{{ 'general.continue_shopping' | t }}</a></p>
+    {{ content_for_additional_checkout_buttons }}
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<div class="article-main" {{ section.shopify_attributes }}>
+  <p class="article-crumb"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / <a href="{{ blog.url }}">{{ blog.title }}</a>{% if article.tags.first %} / {{ article.tags.first }}{% endif %}</p>
+  <article class="article-body article-full">
+    {%- if article.image -%}
+      {{ article.image | image_url: width: 1600 | image_tag: class: 'article-hero-image', width: 1200, alt: article.image.alt | default: article.title, loading: 'eager', fetchpriority: 'high' }}
+    {%- endif -%}
+    <div class="article-meta">
+      {%- if article.tags.first -%}<span>{{ article.tags.first }}</span>{%- endif -%}
+      <span>{{ article.published_at | date: '%Y-%m-%d' }}</span>
+      {%- if article.author != blank -%}<span>{{ 'blogs.by' | t }} {{ article.author }}</span>{%- endif -%}
+    </div>
+    <h1>{{ article.title }}</h1>
+    {%- if article.excerpt != blank -%}<p class="article-excerpt">{{ article.excerpt | strip_html }}</p>{%- endif -%}
+    <div class="article-content rte">{{ article.content }}</div>
+  </article>
+
+  {%- if blog.articles.size > 1 -%}
+    <section class="article-related">
+      <h2>{{ 'blogs.related' | t }}</h2>
+      <div class="article-grid">
+        {%- assign shown = 0 -%}
+        {%- for other in blog.articles -%}
+          {%- if other.id != article.id and shown < 3 -%}
+            {% render 'article-card', article: other %}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

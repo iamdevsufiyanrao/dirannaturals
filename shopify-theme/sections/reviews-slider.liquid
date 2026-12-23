@@ -1,0 +1,38 @@
+<section class="reviews section wrap" {{ section.shopify_attributes }}>
+  <div class="section-title"><h2>{{ section.settings.heading }}</h2><span></span></div>
+  <div class="review-row" data-review-slider>
+    <button class="review-arrow" type="button" data-direction="-1" aria-label="{{ 'general.previous' | t }}">&lsaquo;</button>
+    <div class="review-track">
+      {%- for block in section.blocks -%}
+        <article class="review-card" data-review-card {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.name }}</h3>
+          <div class="verified">&#10003; {{ 'general.verified_buyer' | t }}</div>
+          <div class="five">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+    <button class="review-arrow" type="button" data-direction="1" aria-label="{{ 'general.next' | t }}">&rsaquo;</button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews slider",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Over 50+ Star Reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Customer name", "default": "Customer name" },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "Write what the customer said." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews slider", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

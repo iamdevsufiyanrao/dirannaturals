@@ -1,0 +1,30 @@
+<section class="referral" id="story" {{ section.shopify_attributes }}>
+  <div class="referral-image">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: width: 1200, alt: section.settings.heading, loading: 'lazy' }}
+    {%- else -%}
+      <img src="{{ 'referral-products.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1200" height="908" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="referral-copy">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a class="pill green" href="{{ section.settings.button_link | default: '#contact' }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Refer Friends & Save" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Share the love for Diran Naturals, and refer your friends. Give your friend a Rheal treat - 25% off their first 3 months. Get Rs 250 off your next order." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "REFER A FRIEND" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+<footer id="contact" class="site-footer diran-chrome-footer" {{ section.shopify_attributes }}>
+  <div class="footer-grid">
+    <a class="footer-brand" href="{{ routes.root_url }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 630 | image_tag: width: 315, alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'logo-transparent.png' | asset_url }}" alt="{{ shop.name | escape }}" width="315" height="166" loading="lazy">
+      {%- endif -%}
+    </a>
+
+    <nav class="footer-column" aria-label="{{ section.settings.menu_title | escape }}">
+      <h3>{{ section.settings.menu_title }}</h3>
+      <div>
+        {%- for link in linklists[section.settings.menu].links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      </div>
+    </nav>
+
+    <div class="footer-column footer-contact">
+      <h3>{{ section.settings.contact_title }}</h3>
+      {%- if section.settings.phone != blank -%}<p><span class="footer-icon" aria-hidden="true">&#9742;</span><span>{{ section.settings.phone }}</span></p>{%- endif -%}
+      {%- assign email = section.settings.email | default: shop.email -%}
+      {%- if email != blank -%}<p><span class="footer-icon" aria-hidden="true">&#9993;</span><span>{{ email }}</span></p>{%- endif -%}
+      {%- if section.settings.address != blank -%}<p><span class="footer-icon" aria-hidden="true">&#9679;</span><span>{{ section.settings.address }}</span></p>{%- endif -%}
+    </div>
+
+    <div class="footer-socials" aria-label="{{ 'general.social' | t }}">
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">&#9678;</a>{%- endif -%}
+      {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">&#9834;</a>{%- endif -%}
+      {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">f</a>{%- endif -%}
+    </div>
+
+    <nav class="footer-column footer-legal" aria-label="{{ 'general.legal' | t }}">
+      {%- for link in linklists[section.settings.legal_menu].links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+      {%- unless linklists[section.settings.legal_menu].links.size > 0 -%}
+        {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a>{%- endif -%}
+        {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title }}</a>{%- endif -%}
+        {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a>{%- endif -%}
+        {%- if shop.shipping_policy -%}<a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a>{%- endif -%}
+      {%- endunless -%}
+    </nav>
+  </div>
+
+  <div class="footer-copy">
+    <span>{{ email }}</span>
+    <br>
+    <span>Copyright &copy; {{ 'now' | date: '%Y' }} {{ shop.name | upcase }}, All Rights Reserved</span>
+    {%- if section.settings.show_payment -%}
+      <div class="payment-methods" aria-label="{{ 'general.payment_methods' | t }}">
+        {%- assign payment_list = section.settings.payment_labels | split: ',' -%}
+        {%- for item in payment_list -%}<span>{{ item | strip }}</span>{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "menu_title", "label": "Links heading", "default": "Categories" },
+    { "type": "link_list", "id": "menu", "label": "Links menu", "default": "footer" },
+    { "type": "text", "id": "contact_title", "label": "Contact heading", "default": "Get In Touch" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "email", "label": "Email", "info": "Defaults to the store email." },
+    { "type": "text", "id": "address", "label": "Address", "default": "Pakistan" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu", "info": "Leave empty to list the store policies." },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment methods", "default": true },
+    { "type": "text", "id": "payment_labels", "label": "Payment labels (comma separated)", "default": "COD, VISA, Mastercard" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <div class="account-grid">
+    <section class="account-card" id="login">
+      <h2>{{ 'customer.login.title' | t }}</h2>
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="form-message error">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label>{{ 'customer.email' | t }}<input name="customer[email]" type="email" autocomplete="email" required></label>
+        <label>{{ 'customer.password' | t }}<input name="customer[password]" type="password" autocomplete="current-password" required></label>
+        <button type="submit">{{ 'customer.login.submit' | t }}</button>
+        <button type="button" data-show-recover>{{ 'customer.login.forgot' | t }}</button>
+      {%- endform -%}
+    </section>
+
+    <section class="account-card">
+      <h2>{{ 'customer.register.title' | t }}</h2>
+      <p><a href="{{ routes.account_register_url }}" class="pill green" style="min-width:0;height:56px;font-size:15px">{{ 'customer.register.submit' | t }}</a></p>
+    </section>
+  </div>
+
+  <section class="account-card" id="recover" hidden>
+    <h2>{{ 'customer.recover.title' | t }}</h2>
+    {%- form 'recover_customer_password' -%}
+      {%- if form.posted_successfully? -%}<div class="form-message success">{{ 'customer.recover.success' | t }}</div>{%- endif -%}
+      {%- if form.errors -%}<div class="form-message error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label>{{ 'customer.email' | t }}<input name="email" type="email" autocomplete="email" required></label>
+      <button type="submit">{{ 'customer.recover.submit' | t }}</button>
+    {%- endform -%}
+  </section>
+</div>
+
+{% schema %}
+{ "name": "Login" }
+{% endschema %}

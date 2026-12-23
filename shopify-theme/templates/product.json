@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "story": { "type": "product-story" },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "delivery": { "type": "item", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are delivered in 3–5 days all over Pakistan.</p>" } },
+        "returns": { "type": "item", "settings": { "question": "Is there a money-back guarantee?", "answer": "<p>Yes, every order is covered by our 30 day money-back guarantee.</p>" } }
+      },
+      "block_order": ["delivery", "returns"]
+    },
+    "reviews": { "type": "product-reviews" },
+    "recommendations": { "type": "product-recommendations" },
+    "newsletter": { "type": "newsletter" }
+  },
+  "order": ["main", "story", "faq", "reviews", "recommendations", "newsletter"]
+}

@@ -1,0 +1,10 @@
+<article class="article-card">
+  <a href="{{ article.url }}">
+    {%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: width: 600, alt: article.title, loading: 'lazy' }}{%- endif -%}
+    <div>
+      <small>{{ article.tags.first | default: article.blog.title }} &middot; {{ article.published_at | date: '%Y-%m-%d' }}</small>
+      <h2>{{ article.title }}</h2>
+      <p>{{ article.excerpt_or_content | strip_html | truncate: 160 }}</p>
+    </div>
+  </a>
+</article>

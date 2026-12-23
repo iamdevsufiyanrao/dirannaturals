@@ -1,0 +1,16 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <section class="account-card">
+    <h2>{{ order.name }}</h2>
+    <p>{{ order.created_at | date: '%b %d, %Y' }} &middot; {{ order.fulfillment_status_label }} &middot; {{ order.financial_status_label }}</p>
+    {%- for line in order.line_items -%}
+      <p>{{ line.title }} &times; {{ line.quantity }} &mdash; {{ line.final_line_price | money }}</p>
+    {%- endfor -%}
+    <p><strong>{{ 'cart.total' | t }}: {{ order.total_price | money }}</strong></p>
+    {%- if order.shipping_address -%}<p>{{ order.shipping_address | format_address }}</p>{%- endif -%}
+    <p><a href="{{ routes.account_url }}">&larr; {{ 'customer.account.title' | t }}</a></p>
+  </section>
+</div>
+
+{% schema %}
+{ "name": "Order" }
+{% endschema %}

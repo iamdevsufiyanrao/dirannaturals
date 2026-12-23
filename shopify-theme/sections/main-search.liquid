@@ -1,0 +1,34 @@
+{%- paginate search.results by 12 -%}
+  <div class="catalog section wrap" {{ section.shopify_attributes }}>
+    <section class="page-hero">
+      <div>
+        <p>{{ 'search.title' | t }}</p>
+        <h1>{%- if search.performed -%}{{ 'search.results_for' | t: terms: search.terms }}{%- else -%}{{ 'search.title' | t }}{%- endif -%}</h1>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="products-search">
+          <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+        </form>
+      </div>
+    </section>
+    {%- if search.performed -%}
+      <p class="catalog-result">{{ 'search.count' | t: count: search.results_count }}</p>
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- elsif item.object_type == 'article' -%}
+            {% render 'article-card', article: item %}
+          {%- else -%}
+            <article class="article-card"><a href="{{ item.url }}"><div><h2>{{ item.title }}</h2></div></a></article>
+          {%- endif -%}
+        {%- else -%}
+          <p>{{ 'search.no_results' | t }}</p>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

@@ -1,0 +1,32 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <section class="account-card">
+    <h2>{{ 'customer.account.manage_addresses' | t }}</h2>
+    {%- for address in customer.addresses -%}
+      <div class="account-order">
+        <p>{{ address | format_address }}</p>
+        {%- form 'customer_address', address -%}
+          <label>{{ 'customer.address.address1' | t }}<input name="address[address1]" value="{{ form.address1 }}" required></label>
+          <label>{{ 'customer.address.city' | t }}<input name="address[city]" value="{{ form.city }}" required></label>
+          <label>{{ 'customer.address.zip' | t }}<input name="address[zip]" value="{{ form.zip }}"></label>
+          <label>{{ 'customer.address.phone' | t }}<input name="address[phone]" value="{{ form.phone }}"></label>
+          <input type="hidden" name="address[country]" value="Pakistan">
+          <button type="submit">{{ 'customer.address.save' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+    <h3>{{ 'customer.address.add' | t }}</h3>
+    {%- form 'customer_address', customer.new_address -%}
+      <label>{{ 'customer.address.address1' | t }}<input name="address[address1]" required></label>
+      <label>{{ 'customer.address.city' | t }}<input name="address[city]" required></label>
+      <label>{{ 'customer.address.zip' | t }}<input name="address[zip]"></label>
+      <label>{{ 'customer.address.phone' | t }}<input name="address[phone]"></label>
+      <input type="hidden" name="address[country]" value="Pakistan">
+      <button type="submit">{{ 'customer.address.save' | t }}</button>
+    {%- endform -%}
+    <p><a href="{{ routes.account_url }}">&larr; {{ 'customer.account.title' | t }}</a></p>
+  </section>
+</div>
+
+{% schema %}
+{ "name": "Addresses" }
+{% endschema %}

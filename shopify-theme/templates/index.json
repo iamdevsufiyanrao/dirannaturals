@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "blocks": { "slide-1": { "type": "slide" } }, "block_order": ["slide-1"] },
+    "ticker": { "type": "ticker" },
+    "best": { "type": "featured-collection", "settings": { "heading": "Shop Bestsellers", "anchor": "products" } },
+    "bundles": { "type": "featured-collection", "settings": { "heading": "Shop Bundles", "bundles_style": true } },
+    "impact": { "type": "impact" },
+    "story": { "type": "referral" },
+    "knowledge": { "type": "knowledge-center" },
+    "reels": { "type": "social-reels", "blocks": { "r1": { "type": "reel" }, "r2": { "type": "reel" }, "r3": { "type": "reel" }, "r4": { "type": "reel" } }, "block_order": ["r1", "r2", "r3", "r4"] },
+    "reviews": {
+      "type": "reviews-slider",
+      "blocks": {
+        "a": { "type": "review", "settings": { "name": "Krista D.", "text": "The ordering experience was smooth and the product arrived safely." } },
+        "b": { "type": "review", "settings": { "name": "Anna F.", "text": "Fresh taste, careful packaging and quick delivery." } },
+        "c": { "type": "review", "settings": { "name": "Rachel D.", "text": "A lovely addition to breakfast and easy to order again." } }
+      },
+      "block_order": ["a", "b", "c"]
+    },
+    "promos": { "type": "promo-cards", "blocks": { "p1": { "type": "promo" }, "p2": { "type": "promo" }, "p3": { "type": "promo" } }, "block_order": ["p1", "p2", "p3"] }
+  },
+  "order": ["hero", "ticker", "best", "bundles", "impact", "story", "knowledge", "reels", "reviews", "promos"]
+}

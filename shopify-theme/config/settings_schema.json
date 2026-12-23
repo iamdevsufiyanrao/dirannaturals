@@ -1,0 +1,26 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Diran Naturals",
+    "theme_version": "1.0.0",
+    "theme_author": "Diran Naturals",
+    "theme_documentation_url": "https://dirannaturals.com",
+    "theme_support_url": "https://dirannaturals.com"
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Falls back to the bundled Diran logo." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32 px PNG." },
+      { "type": "image_picker", "id": "share_image", "label": "Default social sharing image" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" }
+    ]
+  }
+]

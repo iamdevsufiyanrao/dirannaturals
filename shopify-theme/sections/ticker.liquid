@@ -1,0 +1,19 @@
+{%- if section.settings.text != blank -%}
+  <div class="ticker" {{ section.shopify_attributes }}>
+    <div class="ticker-track">
+      {%- for i in (1..4) -%}
+        <span{% if forloop.index > 1 %} aria-hidden="true"{% endif %}>{{ section.settings.text }} <b>+</b></span>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ticker",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "100% ORGANIC PRODUCTS" }
+  ],
+  "presets": [{ "name": "Ticker" }]
+}
+{% endschema %}

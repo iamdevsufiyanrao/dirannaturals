@@ -1,0 +1,36 @@
+<section class="promos wrap" {{ section.shopify_attributes }}>
+  <div class="promo-grid">
+    {%- for block in section.blocks -%}
+      <article class="promo-card" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: width: 450, alt: block.settings.title, loading: 'lazy' }}
+        {%- else -%}
+          {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        <div>
+          <h3>{{ block.settings.title }}</h3>
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ 'general.shop_now' | t }}</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo cards",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Promo title" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Promo cards", "blocks": [{ "type": "promo" }, { "type": "promo" }, { "type": "promo" }] }]
+}
+{% endschema %}

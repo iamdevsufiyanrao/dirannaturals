@@ -1,0 +1,18 @@
+{%- comment -%} Reviews come from a reviews app (Judge.me, Loox, Shopify Product Reviews...). Add its app block here. {%- endcomment -%}
+<section class="reviews" {{ section.shopify_attributes }}>
+  <div class="page-shell">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}{% render block %}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Product reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+<section class="subscribe page-shell" {{ section.shopify_attributes }}>
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 1400 | image_tag: width: 681, alt: '', loading: 'lazy' }}
+  {%- else -%}
+    <img src="{{ 'pdp-subscribe.png' | asset_url }}" alt="" width="681" height="575" loading="lazy">
+  {%- endif -%}
+  <div>
+    <h2><em>{{ section.settings.highlight }}</em> {{ section.settings.text }}</h2>
+    {%- assign form_id = 'newsletter-' | append: section.id -%}
+    {%- form 'customer', id: form_id -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" placeholder="{{ 'general.email_placeholder' | t }}" aria-label="{{ 'general.email' | t }}" autocomplete="email" required value="{{ form.email }}">
+      <button type="submit">{{ 'general.subscribe' | t }}</button>
+      {%- if form.posted_successfully? -%}<p class="form-message success">{{ 'general.subscribed' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<p class="form-message error">{{ form.errors | default_errors }}</p>{%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "highlight", "label": "Highlighted text", "default": "Claim 15% discount" },
+    { "type": "text", "id": "text", "label": "Text", "default": "with any purchase when you subscribe to our emails." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

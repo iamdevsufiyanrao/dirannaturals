@@ -1,0 +1,17 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <section class="account-card">
+    <h2>{{ 'customer.register.title' | t }}</h2>
+    {%- form 'create_customer', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}<div class="form-message error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label>{{ 'customer.first_name' | t }}<input name="customer[first_name]" autocomplete="given-name" required></label>
+      <label>{{ 'customer.last_name' | t }}<input name="customer[last_name]" autocomplete="family-name"></label>
+      <label>{{ 'customer.email' | t }}<input name="customer[email]" type="email" autocomplete="email" required></label>
+      <label>{{ 'customer.password' | t }}<input name="customer[password]" type="password" minlength="5" autocomplete="new-password" required></label>
+      <button type="submit">{{ 'customer.register.submit' | t }}</button>
+    {%- endform -%}
+  </section>
+</div>
+
+{% schema %}
+{ "name": "Register" }
+{% endschema %}

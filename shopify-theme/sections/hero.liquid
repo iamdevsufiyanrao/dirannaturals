@@ -1,0 +1,73 @@
+{%- liquid
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign first = slides.first
+-%}
+<section class="hero" data-hero {{ section.shopify_attributes }}>
+  <div class="hero-copy">
+    {%- if section.settings.rating_text != blank -%}
+      <div class="rating"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {{ section.settings.rating_text }}</div>
+    {%- endif -%}
+    {%- if first -%}
+      {%- assign lines = first.settings.heading | newline_to_br | split: '<br />' -%}
+      <h1>{%- for line in lines -%}<span>{{ line | strip | strip_newlines }}</span>{%- endfor -%}</h1>
+      <p>{{ first.settings.subheading | newline_to_br }}</p>
+      {%- if first.settings.button_label != blank -%}
+        <a class="pill yellow" href="{{ first.settings.button_link | default: routes.all_products_collection_url }}">{{ first.settings.button_label }}</a>
+      {%- endif -%}
+    {%- else -%}
+      <h1><span>{{ shop.name }}</span></h1>
+    {%- endif -%}
+  </div>
+
+  {%- assign hero_image = first.settings.image -%}
+  <div class="hero-art" role="img" aria-label="{{ first.settings.heading | strip_newlines | escape }}"
+    style="background-image:url('{% if hero_image %}{{ hero_image | image_url: width: 1600 }}{% else %}{{ 'hero-products.jpg' | asset_url }}{% endif %}')"></div>
+
+  {%- if slides.size > 1 -%}
+    <div class="hero-controls">
+      <button type="button" data-slide-prev aria-label="{{ 'general.previous' | t }}">&lsaquo;</button>
+      <div class="hero-dots">
+        {%- for slide in slides -%}<button type="button" data-slide-dot="{{ forloop.index0 }}"{% if forloop.first %} class="active"{% endif %} aria-label="Slide {{ forloop.index }}"></button>{%- endfor -%}
+      </div>
+      <button type="button" data-slide-next aria-label="{{ 'general.next' | t }}">&rsaquo;</button>
+    </div>
+    <script type="application/json" data-hero-slides>
+      [
+        {%- for slide in slides -%}
+          {
+            "lines": {{ slide.settings.heading | newline_to_br | split: '<br />' | json }},
+            "subheading": {{ slide.settings.subheading | json }},
+            "label": {{ slide.settings.button_label | json }},
+            "link": {{ slide.settings.button_link | default: routes.all_products_collection_url | json }},
+            "image": {% if slide.settings.image %}{{ slide.settings.image | image_url: width: 1600 | json }}{% else %}{{ 'hero-products.jpg' | asset_url | json }}{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "rating_text", "label": "Rating line", "default": "Join 4700+ satisfied customers" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay slides", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "textarea", "id": "heading", "label": "Heading (one line per row)", "default": "Healthy Food\nwith Natural\nIngredients" },
+        { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Packed with the power of nature that leave you\nstrong and invigorated" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "SHOP OUR PRODUCTS" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Falls back to the bundled hero image." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero slideshow", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <section class="page-hero">
+    <div>
+      <p>404</p>
+      <h1>{{ 'general.not_found_title' | t }}</h1>
+      <p>{{ 'general.not_found_text' | t }}</p>
+      <a class="pill green" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{ "name": "404" }
+{% endschema %}

@@ -1,0 +1,136 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "close": "Close",
+    "menu": "MENU",
+    "primary_navigation": "Primary navigation",
+    "home": "Home",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Pagination",
+    "social": "Social links",
+    "legal": "Legal",
+    "payment_methods": "Accepted payment methods",
+    "follow_us": "Follow us at",
+    "add_reels_hint": "Add Instagram reels from the theme editor to show them here.",
+    "verified_buyer": "VERIFIED BUYER",
+    "shop_now": "SHOP NOW",
+    "continue_shopping": "Continue shopping",
+    "email": "Email",
+    "email_placeholder": "Enter your email",
+    "subscribe": "SUBSCRIBE",
+    "subscribed": "Thanks for subscribing!",
+    "not_found_title": "This page could not be found.",
+    "not_found_text": "The page you are looking for does not exist or has moved.",
+    "password": "Password",
+    "enter": "ENTER",
+    "gift_card": "Gift card"
+  },
+  "products": {
+    "add_to_cart": "ADD TO CART",
+    "sold_out": "SOLD OUT",
+    "choose_options": "CHOOSE OPTIONS",
+    "choose_option": "Choose {{ name }}:",
+    "choose_bundle": "Choose your bundle",
+    "most_popular": "MOST POPULAR",
+    "best_value": "BEST VALUE",
+    "from": "From",
+    "view_all": "VIEW ALL",
+    "example_title": "Product title"
+  },
+  "collections": {
+    "title": "Collections",
+    "all_products": "All products",
+    "sort_by": "Sort by",
+    "empty": "No products match this selection.",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products",
+    "results_for": "Results for \"{{ terms }}\"",
+    "count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "no_results": "No results found. Try a different search."
+  },
+  "blogs": {
+    "empty": "No articles published yet.",
+    "by": "By",
+    "related": "Related articles",
+    "all_articles": "All articles"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty",
+    "empty_hint": "Add a product to see it here.",
+    "shop_products": "SHOP PRODUCTS",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "summary": "Order Summary",
+    "delivery": "Delivery",
+    "delivery_note": "Calculated at checkout",
+    "note": "Order note",
+    "remove": "Remove",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "view_cart": "VIEW CART",
+    "checkout": "CHECKOUT",
+    "checkout_button": "PROCEED TO CHECKOUT"
+  },
+  "customer": {
+    "email": "Email",
+    "password": "Password",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "login": {
+      "title": "Sign in",
+      "submit": "SIGN IN",
+      "forgot": "Forgot password"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "REGISTER"
+    },
+    "recover": {
+      "title": "Reset password",
+      "submit": "SEND RESET LINK",
+      "success": "We have sent you an email with a link to reset your password."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "confirm": "Confirm password",
+      "submit": "UPDATE PASSWORD"
+    },
+    "activate": {
+      "title": "Activate account",
+      "submit": "ACTIVATE ACCOUNT",
+      "decline": "Decline invitation"
+    },
+    "account": {
+      "title": "My account",
+      "welcome": "Welcome, {{ name }}",
+      "sign_out": "Sign out",
+      "details": "Saved details",
+      "orders": "Order history",
+      "no_orders": "No orders yet.",
+      "no_address": "No saved address",
+      "manage_addresses": "Manage addresses"
+    },
+    "address": {
+      "add": "Add a new address",
+      "address1": "Address",
+      "city": "City",
+      "zip": "Postal code",
+      "phone": "Phone",
+      "save": "SAVE ADDRESS"
+    }
+  }
+}

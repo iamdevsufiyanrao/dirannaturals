@@ -1,0 +1,57 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <div class="catalog section wrap" {{ section.shopify_attributes }}>
+    <section class="page-hero">
+      <div>
+        <p>{{ section.settings.eyebrow }}</p>
+        <h1>{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+      </div>
+      {%- if section.settings.show_image and collection.image -%}
+        {{ collection.image | image_url: width: 1200 | image_tag: width: 600, alt: collection.title, loading: 'eager' }}
+      {%- endif -%}
+    </section>
+
+    <div class="catalog-tools">
+      {%- if section.settings.filter_menu != blank and linklists[section.settings.filter_menu].links.size > 0 -%}
+        <div class="category-filters">
+          <a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} class="active"{% endif %}>{{ 'collections.all_products' | t }}</a>
+          {%- for link in linklists[section.settings.filter_menu].links -%}
+            <a href="{{ link.url }}"{% if link.active %} class="active"{% endif %}>{{ link.title }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <label class="products-search">
+        {{ 'collections.sort_by' | t }}
+        <select data-sort-by>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+      <p class="catalog-result">{{ 'collections.product_count' | t: count: collection.products_count }}</p>
+    </div>
+
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p>{{ 'collections.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+
+    {% render 'pagination', paginate: paginate %}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "DIRAN NATURALS CATALOG" },
+    { "type": "range", "id": "products_per_page", "min": 4, "max": 48, "step": 4, "default": 12, "label": "Products per page" },
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": true },
+    { "type": "link_list", "id": "filter_menu", "label": "Collection tabs menu", "info": "Shown as category tabs above the grid." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+<div class="page-content" {{ section.shopify_attributes }}>
+  <div class="page-hero">
+    <div>
+      <p>{{ 'customer.account.title' | t }}</p>
+      <h1>{{ 'customer.account.welcome' | t: name: customer.first_name }}</h1>
+      <p>{{ customer.email }}</p>
+      <a href="{{ routes.account_logout_url }}"><button type="button">{{ 'customer.account.sign_out' | t }}</button></a>
+    </div>
+  </div>
+  <div class="account-grid">
+    <section class="account-card">
+      <h2>{{ 'customer.account.details' | t }}</h2>
+      {%- if customer.default_address -%}
+        <p>{{ customer.name }}</p>
+        <p>{{ customer.default_address | format_address }}</p>
+      {%- else -%}<p>{{ 'customer.account.no_address' | t }}</p>{%- endif -%}
+      <p><a href="{{ routes.account_addresses_url }}">{{ 'customer.account.manage_addresses' | t }}</a></p>
+    </section>
+    <section class="account-card">
+      <h2>{{ 'customer.account.orders' | t }}</h2>
+      {%- paginate customer.orders by 10 -%}
+        {%- for order in customer.orders -%}
+          <article class="account-order">
+            <strong><a href="{{ order.customer_url }}">{{ order.name }}</a></strong>
+            <p>{{ order.created_at | date: '%b %d, %Y' }} &middot; {{ order.total_price | money }}</p>
+            <p>{{ order.fulfillment_status_label }} &middot; {{ order.financial_status_label }}</p>
+          </article>
+        {%- else -%}<p>{{ 'customer.account.no_orders' | t }}</p>{%- endfor -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Account" }
+{% endschema %}

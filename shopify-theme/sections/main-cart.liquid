@@ -1,0 +1,59 @@
+<div class="commerce" {{ section.shopify_attributes }}>
+  <div class="crumb"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ 'cart.title' | t }}</div>
+  <h1>{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="empty"><h2>{{ 'cart.empty' | t }}</h2><a href="{{ routes.all_products_collection_url }}">{{ 'cart.shop_products' | t }}</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" id="cart-form" style="padding:0;border:0">
+      <div class="cart-layout">
+        <section data-cart-items>
+          {%- for item in cart.items -%}
+            <article class="cart-item">
+              {%- if item.image -%}
+                <a href="{{ item.url }}">{{ item.image | image_url: width: 360 | image_tag: width: 180, height: 180, alt: item.product.title, loading: 'lazy' }}</a>
+              {%- endif -%}
+              <div>
+                <h2><a href="{{ item.url }}" style="color:inherit;text-decoration:none">{{ item.product.title }}</a></h2>
+                {%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title }}</p>{%- endunless -%}
+                {%- for discount in item.line_level_discount_allocations -%}<p>{{ discount.discount_application.title }} (-{{ discount.amount | money }})</p>{%- endfor -%}
+                <div class="qty">
+                  <button type="button" data-line-change="{{ item.key }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.decrease' | t }}">&minus;</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" data-line-change="{{ item.key }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.increase' | t }}">+</button>
+                </div>
+                <button class="remove" type="button" data-line-change="{{ item.key }}" data-quantity="0">{{ 'cart.remove' | t }}</button>
+              </div>
+              <div class="price">
+                {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s><br>{%- endif -%}
+                {{ item.final_line_price | money }}
+              </div>
+            </article>
+          {%- endfor -%}
+          <div class="cart-note" style="margin-top:24px">
+            <label for="cart-note" style="font:700 13px Montserrat,sans-serif">{{ 'cart.note' | t }}</label>
+            <textarea id="cart-note" name="note">{{ cart.note }}</textarea>
+          </div>
+        </section>
+
+        <aside class="summary">
+          <h2>{{ 'cart.summary' | t }}</h2>
+          <div><span>{{ 'cart.subtotal' | t }}</span><b data-subtotal>{{ cart.items_subtotal_price | money }}</b></div>
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div><span>{{ discount.title }}</span><b>-{{ discount.total_allocated_amount | money }}</b></div>
+            {%- endfor -%}
+          {%- endif -%}
+          <div><span>{{ 'cart.delivery' | t }}</span><b>{{ 'cart.delivery_note' | t }}</b></div>
+          <div class="grand"><span>{{ 'cart.total' | t }}</span><b data-grand>{{ cart.total_price | money }}</b></div>
+          <button type="submit" name="checkout" data-checkout>{{ 'cart.checkout_button' | t }}</button>
+          <a href="{{ routes.all_products_collection_url }}">&larr; {{ 'general.continue_shopping' | t }}</a>
+        </aside>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

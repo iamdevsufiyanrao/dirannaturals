@@ -1,0 +1,43 @@
+{%- comment -%}
+  Product card. Params: product (required)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+  assign short = product.metafields.custom.short_description | default: product.description | strip_html | truncate: 95
+-%}
+<article class="product-card{% unless product.available %} out-of-stock{% endunless %}" data-product-id="{{ product.id }}">
+  {%- if on_sale -%}<span class="sale-badge">{{ discount }}% OFF</span>{%- endif -%}
+  <a class="product-link" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: width: 300, alt: product.title, loading: 'lazy', widths: '300, 450, 600' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+  <div class="product-info">
+    <h3>
+      <a href="{{ product.url }}">{{ product.title }}</a>
+      <span class="price-stack">
+        {%- if on_sale -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+        <b>{%- if product.price_varies %}{{ 'products.from' | t }} {% endif %}{{ product.price | money }}</b>
+      </span>
+    </h3>
+    {%- if short != blank -%}<p>{{ short }}</p>{%- endif -%}
+    <div class="stars"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b></div>
+    {%- unless product.has_only_default_variant -%}
+      <div class="card-option">{{ variant.title }}</div>
+    {%- endunless -%}
+    {%- if product.available and product.variants.size == 1 -%}
+      <button class="add" type="button" data-add-to-cart-card data-variant-id="{{ variant.id }}">{{ 'products.add_to_cart' | t }}</button>
+    {%- elsif product.available -%}
+      <a class="add" href="{{ product.url }}">{{ 'products.choose_options' | t }}</a>
+    {%- else -%}
+      <button class="add" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+    {%- endif -%}
+  </div>
+</article>

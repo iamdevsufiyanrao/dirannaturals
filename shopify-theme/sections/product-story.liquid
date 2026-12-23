@@ -1,0 +1,9 @@
+{%- if product.description != blank -%}
+  <section class="story page-shell" {{ section.shopify_attributes }}>
+    <div class="rte">{{ product.description }}</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Product description", "presets": [{ "name": "Product description" }] }
+{% endschema %}

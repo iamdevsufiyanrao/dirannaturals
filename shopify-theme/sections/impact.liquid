@@ -1,0 +1,18 @@
+<section class="impact" {{ section.shopify_attributes }}>
+  <div class="impact-inner wrap">
+    <strong>{{ section.settings.number }}{% if section.settings.suffix != blank %}<sup>{{ section.settings.suffix }}</sup>{% endif %}</strong>
+    <p>{{ section.settings.text | newline_to_br }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Impact number",
+  "settings": [
+    { "type": "text", "id": "number", "label": "Number", "default": "10,000" },
+    { "type": "text", "id": "suffix", "label": "Suffix", "default": "+" },
+    { "type": "textarea", "id": "text", "label": "Text (one line per row)", "default": "SATISFIED\nCUSTOMERS\nACROSS\nPAKISTAN" }
+  ],
+  "presets": [{ "name": "Impact number" }]
+}
+{% endschema %}
